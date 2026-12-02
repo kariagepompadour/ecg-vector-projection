@@ -1,10 +1,27 @@
 # ECG in Motion
 
+<table>
+<tr>
+<td valign="top" width="480">
+
+日本語版: [README_JA.md](README_JA.md)
+
 *From Einthoven’s triangle to all 12 leads, with one arrow* (repository name: `ecg-vector-projection`; formerly titled “ECG Vector Projection”)
 
-[日本語版 (README_JA.md)](README_JA.md) · The page is bilingual: it opens in your browser's language, and the switch at the top right (next to the screen tabs) changes it (`?lang=en` / `?lang=ja` also works).
+A single-file teaching tool that shows an ECG as **one heart vector projected onto the lead axes**. Pick a sample case and watch one arrow move in the frontal plane, the horizontal plane and in 3D, while the 12 leads are drawn as its "shadows". The page is bilingual: it opens in your browser's language, and the switch at the top right (next to the screen tabs) changes it (`?lang=en` / `?lang=ja` also works).
 
-A single-file teaching tool that shows an ECG as **one heart vector projected onto the lead axes**. Pick a sample case and watch one arrow move in the frontal plane, the horizontal plane and in 3D, while the 12 leads are drawn as its "shadows".
+**Live demo:** https://kariagepompadour.github.io/ecg-vector-projection/
+
+</td>
+<td valign="top" width="320">
+
+<img src="docs/images/poster_en.jpeg" width="320" alt="ECG in Motion - understand the 12-lead ECG with a single arrow">
+
+</td>
+</tr>
+</table>
+
+> **Educational tool - not for diagnosis.** The cases are idealized samples drawn from a simple vector model, not measured patient ECGs, and the tool is not a medical device. See *Model and limits* below.
 
 ![Screenshot: acute inferior MI, with the vector in the frontal plane, the horizontal plane and 3D](assets/screenshot-en.png)
 
