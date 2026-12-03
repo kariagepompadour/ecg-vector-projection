@@ -63,12 +63,14 @@ By the end, learners should be able to say:
 
 - Open the *Quiz* screen (the fourth tab).
 - *Arrow → leads*: from the arrow, mark each of the six limb leads ↑ (elevation), = (almost unchanged) or ↓ (depression). After checking, tap a lead button to draw a perpendicular from the arrow tip to that lead axis. If its foot lies beyond the grey band on the + side, ↑; on the − side, ↓; inside the band (within half the arrow length from the centre), =. Half the length corresponds to 60° and 120°.
-- *ST pattern → wall*: choose which of the model's four MI cases gives the pattern. Elevation and depression are thresholds inside the model, not clinical ST criteria.
+- *ST pattern → vector direction*: choose which direction of the ST vector gives the pattern in the model. Elevation and depression are thresholds inside the model, not clinical ST criteria. Present it as a check on the link between the vector's direction and its shadows, not as practice in locating an infarct.
 - Let learners answer first, then check and explain.
 
 ### 5. Wrap-up (2 min)
 
 Ask learners to say the three goals in their own words.
+
+Then add one caution: the arrow is the *sum* of the forces from the whole heart. It explains the normal ECG well, but in abnormal ECGs local changes partly cancel out in the sum, so they are hard to judge from the vector alone. Real diagnosis uses the waveforms themselves (Q waves, T waves and so on) and the clinical picture.
 
 ## If there is time
 

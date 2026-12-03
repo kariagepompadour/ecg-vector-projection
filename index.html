@@ -190,7 +190,7 @@ body[data-scr="all"] .tbar{display:none}
   </header>
 
   <section class="card"><h2><span lang="ja">このツールについて</span><span lang="en">About this tool</span></h2>
-    <p class="lede cols2" style="margin:0"><span lang="ja">心臓の起電力を1本の矢印（ベクトル）とみなすと、各誘導の波形は、その矢印を誘導軸に落とした「影」です。前額面では肢誘導、水平面では胸部誘導（V1〜V6）が決まります。症例を選ぶと、ひとつのベクトルの動きから12誘導の波形が決まる様子が見えます。この考え方を、専門的には「心電図のベクトルの射影」と呼びます。</span><span lang="en">If you treat the heart’s electromotive force as a single arrow (vector), the waveform in each lead is the “shadow” of that arrow cast onto the lead axis. On the frontal plane this fixes the limb leads; on the horizontal plane, the chest leads (V1–V6). Choose a case to see how the movement of one vector determines all 12 leads. In technical terms, this idea is called the projection of the cardiac vector.</span></p>
+    <p class="lede cols2" style="margin:0"><span lang="ja">心臓の起電力を1本の矢印（ベクトル）とみなすと、各誘導の波形は、その矢印を誘導軸に落とした「影」です。前額面では肢誘導、水平面では胸部誘導（V1〜V6）が決まります。症例を選ぶと、ひとつのベクトルの動きから12誘導の波形が決まる様子が見えます。この考え方を、専門的には「心電図のベクトルの射影」と呼びます。</span><span lang="ja">ただし、この矢印は、その瞬間に心臓のあちこちで起きている起電力を足し合わせた「合計」です。正常心電図、電気軸、胸部誘導でR波が大きくなっていく様子の理解に向いています。異常心電図では、診断に大切な局所の変化が足し合わせの中で打ち消し合い、合計の矢印には現れにくくなるため、ベクトルだけで評価するのは難しくなります。脚ブロックと梗塞の症例は、診断のためではなく、「合計の矢印がどう変わるか」を見る応用編です。</span><span lang="en">If you treat the heart’s electromotive force as a single arrow (vector), the waveform in each lead is the “shadow” of that arrow cast onto the lead axis. On the frontal plane this fixes the limb leads; on the horizontal plane, the chest leads (V1–V6). Choose a case to see how the movement of one vector determines all 12 leads. In technical terms, this idea is called the projection of the cardiac vector.</span><span lang="en"> Note, though, that this arrow is the <em>sum</em> of the electromotive forces arising all over the heart at that moment. It is well suited to understanding the normal ECG, the electrical axis and how the R wave grows across the chest leads. In abnormal ECGs, the local changes that matter for diagnosis partly cancel out in the sum and show little in the overall arrow, so they are hard to assess from the vector alone. The bundle branch block and MI cases are not for diagnosis: they are an advanced section that shows how the summed arrow changes.</span></p>
   </section>
 
   <section class="card" id="condCard"><details id="condDet">
@@ -606,6 +606,14 @@ function renderStCard(){
                [T('ST下降（反対側の誘導＝対側性変化）','ST depression (leads on the opposite side = reciprocal change)'),tx.dn,true]];
   $('stRead').innerHTML=items.map(i=>'<div class="wide"><small>'+i[0]+'</small><strong>'+i[1]+'</strong></div>').join('');
 }
+// shared caveat for the abnormal cases: the arrow is a sum, so local changes are hard to judge from it
+(()=>{
+  const MI=['この症例は診断のためではなく、ST部ベクトルの向きと対側性変化の考え方を見るための模式です。ベクトルは心臓全体の起電力の合計なので、局所の変化は打ち消し合って見えにくくなります。実際の梗塞では、異常Q波やT波の変化、複数の部位の合併などがあり、合計の矢印だけでは評価できません。',
+    'This case is a schematic for the idea of the ST vector’s direction and reciprocal change, not for diagnosis. The vector is the sum of the whole heart’s electromotive forces, so local changes partly cancel out and are hard to see. Real infarcts also bring pathological Q waves, T-wave changes and combinations of walls, which the summed arrow alone cannot assess.'];
+  const BB=['脚ブロックの症例は、左右の心室の興奮がずれることを、合計の矢印のループの形の変化として模式的に表したものです。左右の心室それぞれの興奮は、合計の矢印の中に重なって見えなくなります。',
+    'The bundle branch block cases show the delay between the two ventricles only as a change in the shape of the summed arrow’s loop. The activation of each ventricle on its own is merged into the sum and cannot be seen.'];
+  [['stemi',MI],['lat',MI],['ant',MI],['post',MI],['lbbb',BB],['rbbb',BB]].forEach(([id,n])=>{ const p=PRESETS.find(q=>q.id===id); if(p&&EN_P[id]){ p.notes.push(n[0]); EN_P[id].notes.push(n[1]); } });
+})();
 const plabel=p=>LANG==='en'?EN_P[p.id].label:p.label;
 const pnotes=p=>LANG==='en'?EN_P[p.id].notes:p.notes;
 const AXC={'正常軸':'Normal axis','左軸偏位':'Left axis deviation','右軸偏位':'Right axis deviation','高度の軸偏位':'Extreme axis deviation'};
@@ -1459,6 +1467,10 @@ setInterval(()=>{ if(document.hasFocus()&&st.playing&&live()) publish(); },2000)
 
 /* ---------- quiz ---------- */
 const QLIMB=LEADS.filter(l=>l.k==='f'), QMI=['stemi','lat','ant','post'];
+// quiz 2 asks for the direction of the ST vector in the model, not for the infarct site
+const QDIR={ stemi:['下壁の方向（下・やや右）','Toward the inferior wall (down, slightly right)'], lat:['側壁の方向（左・やや上）','Toward the lateral wall (left, slightly up)'],
+  ant:['前壁の方向（前）','Toward the anterior wall (forward)'], post:['後壁の方向（後ろ・背中側）','Toward the posterior wall (back)'] };
+const qdir=id=>T(QDIR[id][0],QDIR[id][1]);
 const QWHY={
   stemi:['ST部ベクトルは下壁（右下）向きです。下を向く II・III・aVF が上昇し、反対側の aVL が下降します。','The ST vector points to the inferior wall (down and to the right). II, III and aVF, which face down, rise, and aVL on the opposite side falls.'],
   lat:['ST部ベクトルは側壁（左・やや上）向きです。左を向く I・aVL・V5・V6 が上昇し、反対側の III・aVF が下降します。','The ST vector points to the lateral wall (left and slightly up). I, aVL, V5 and V6, which face left, rise, and III and aVF on the opposite side fall.'],
@@ -1514,7 +1526,7 @@ function renderQuiz(){
   if(!$('quizCard')) return;
   $('qTitle').textContent=T('確認クイズ','Quick quiz');
   const tb=document.querySelectorAll('#qTabs button');
-  tb[0].textContent=T('矢印 → 誘導','Arrow → leads'); tb[1].textContent=T('ST変化 → 部位','ST pattern → wall');
+  tb[0].textContent=T('矢印 → 誘導','Arrow → leads'); tb[1].textContent=T('ST変化 → ベクトルの向き','ST pattern → vector direction');
   tb.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===qTab)));
   $('q1').hidden=qTab!==1; $('q2').hidden=qTab!==2;
   if(qTab===1){
@@ -1539,20 +1551,20 @@ function renderQuiz(){
     drawDial();
   } else {
     if(!q2){ q2New(); return; }
-    $('q2Text').textContent=T('この模型の4つの梗塞症例のうち、ST変化が次のようになるのはどれでしょう（上昇・下降は模型の中の目安で、臨床のST基準ではありません）。','Among the four MI cases in this model, which one gives this ST pattern? (Elevation and depression are thresholds inside the model, not clinical ST criteria.)');
+    $('q2Text').textContent=T('この模型で、ST部ベクトルをどの向きにすると、次のST変化になるでしょう（上昇・下降は模型の中の目安で、臨床のST基準ではありません。梗塞の部位診断の練習ではなく、ベクトルの向きと影の関係を確かめる問題です）。','In this model, which direction of the ST vector gives this ST pattern? (Elevation and depression are thresholds inside the model, not clinical ST criteria. This is not practice in locating an infarct; it checks the link between the vector’s direction and its shadows.)');
     const tx=stText(stVecOf(q2.id));
     $('q2Pat').innerHTML=[[T('ST上昇','ST elevation'),tx.up],[T('ST下降','ST depression'),tx.dn]].map(i=>'<div class="wide"><small>'+i[0]+'</small><strong>'+i[1]+'</strong></div>').join('');
     $('q2Opts').innerHTML='';
     q2.order.forEach(id=>{
-      const b=document.createElement('button'); b.type='button'; b.textContent=plabel(PRESETS.find(p=>p.id===id));
+      const b=document.createElement('button'); b.type='button'; b.textContent=qdir(id);
       if(q2.picked){ if(id===q2.id) b.className='ok'; else if(id===q2.picked) b.className='bad'; }
       b.addEventListener('click',()=>{ if(q2.picked) return; q2.picked=id; renderQuiz(); });
       $('q2Opts').appendChild(b);
     });
     const done=!!q2.picked;
     $('q2Go').hidden=!done; $('q2Next').hidden=!done;
-    $('q2Go').textContent=T('この症例で確認','Show this case'); $('q2Next').textContent=T('次の問題','Next question');
-    $('q2Res').textContent=done?((q2.picked===q2.id?T('正解です。','Correct. '):T('残念、正解は「'+plabel(PRESETS.find(p=>p.id===q2.id))+'」です。','Not quite: it is “'+plabel(PRESETS.find(p=>p.id===q2.id))+'”. '))+T(QWHY[q2.id][0],QWHY[q2.id][1])):'';
+    $('q2Go').textContent=T('模型で確認','Show it in the model'); $('q2Next').textContent=T('次の問題','Next question');
+    $('q2Res').textContent=done?((q2.picked===q2.id?T('正解です。','Correct. '):T('残念、正解は「'+qdir(q2.id)+'」です。','Not quite: it is “'+qdir(q2.id)+'”. '))+T(QWHY[q2.id][0],QWHY[q2.id][1])+T('実際の梗塞では、異常Q波やT波の変化、複数の部位の合併もあり、ST変化のパターンだけで部位は決まりません。',' In real infarcts, pathological Q waves, T-wave changes and combined walls also matter, so the ST pattern alone does not locate the infarct.')):'';
   }
 }
 document.querySelectorAll('#qTabs button').forEach(b=>b.addEventListener('click',()=>{ qTab=+b.dataset.q; renderQuiz(); }));
